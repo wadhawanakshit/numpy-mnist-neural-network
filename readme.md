@@ -4,6 +4,22 @@ A fully-connected neural network for handwritten digit recognition, built using 
 
 ---
 
+## Task Brief (AI Intern, Week 1: Foundations of AI)
+
+**Task:** Basic Neural Network from Scratch. Build a simple neural network to classify digits using NumPy only (no ML libraries).
+**Tech stack:** Python, NumPy, Matplotlib (pytest is used only to run the gradient-check tests)
+
+| Requirement | Where it is implemented |
+|---|---|
+| Forward propagation and activation functions | `MLP.forward()`, `relu()` and `softmax()` in `mnist_scratch/model.py` |
+| Calculate loss and accuracy | `MLP.data_loss()` (cross-entropy) in `model.py`; `evaluate()` in `mnist_scratch/trainer.py` |
+| Visualize results | `mnist_scratch/plots.py`: training curves, confusion matrix, sample predictions, most confident mistakes |
+| NumPy only, no ML libraries | Network, backpropagation and optimizers are written by hand in NumPy. Matplotlib is used only for plotting; `gzip` and `urllib` from the standard library read the MNIST files |
+
+**Beyond the brief:** the core of the task is a plain forward pass with ReLU and softmax, a loss, an accuracy metric and plots. I also implemented backpropagation, Adam and momentum SGD, L2 and dropout, early stopping, and a numerical gradient check.
+
+---
+
 ## Results
 
 | Metric | Value |
@@ -17,6 +33,12 @@ A fully-connected neural network for handwritten digit recognition, built using 
 | Validation accuracy | 97.92% |
 | **Test accuracy** | **98.16%** (test loss 0.0578) |
 | Gradient check | Passed (worst relative error 8.6e-08) |
+
+![Training curves](outputs/training_curves.png)
+
+![Confusion matrix](outputs/confusion_matrix.png)
+
+![Most confident mistakes](outputs/mistakes.png)
 
 **Observations:**
 - Training accuracy climbs to about 99.7% while validation accuracy levels off near 98%, a small generalization gap.
@@ -99,6 +121,8 @@ dA_prev = dZ · Wᵀ        dZ_prev = dA_prev ⊙ 1[Z_prev > 0]
 - Single-threaded NumPy, so training is slower than GPU frameworks
 
 Ideas to extend: batch norm, data augmentation (shifts and rotations), learning-rate warm-up, a convolutional layer, hyperparameter search.
+
+
 
 
 ## Author
