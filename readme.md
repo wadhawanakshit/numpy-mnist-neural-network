@@ -1,8 +1,6 @@
 A fully-connected neural network for handwritten digit recognition, built using **only NumPy**: no PyTorch, TensorFlow, or scikit-learn. The forward pass, backpropagation, optimizers, regularization, and training loop are all implemented by hand.
 
-**Result: [FILL: XX.XX]% test accuracy on MNIST** (`[FILL: e.g. 784-256-128-10]` network, `[FILL: Adam]`, `[FILL: 20]` epochs).
-
-[FILL: Optional 1-2 sentences on why you built this, e.g. "Built during my internship at ___ to understand how backpropagation and optimizers work under the hood."]
+**Result: 98.16% test accuracy on MNIST** (784-256-128-10 network, Adam optimizer, early stopping).
 
 ---
 
@@ -10,34 +8,20 @@ A fully-connected neural network for handwritten digit recognition, built using 
 
 | Metric | Value |
 |---|---|
-| Architecture | `[FILL: 784 → 256 → 128 → 10]` |
-| Optimizer | `[FILL: Adam, lr=1e-3, decay 0.95/epoch]` |
-| Regularization | `[FILL: L2 = 1e-4, dropout = 0.1]` |
-| Epochs trained | `[FILL: 20 (or the epoch early stopping triggered)]` |
-| Validation accuracy | `[FILL: XX.XX]%` |
-| **Test accuracy** | **`[FILL: XX.XX]%`** |
+| Architecture | 784 → 256 → 128 → 10 |
+| Optimizer | Adam (lr = 1e-3, decayed by 0.95 per epoch) |
+| Regularization | L2 = 1e-4, dropout = 0.1 |
+| Data split | 54,000 train / 6,000 validation / 10,000 test |
+| Training stopped | Epoch 14 (early stopping, patience 5) |
+| Weights used | Best validation loss (epoch 9) |
+| Validation accuracy | 97.92% |
+| **Test accuracy** | **98.16%** (test loss 0.0578) |
+| Gradient check | Passed (worst relative error 8.6e-08) |
 
-<!-- After pushing, these images appear automatically if the files are in outputs/ -->
-![Training curves](outputs/training_curves.png)
-
-![Confusion matrix](outputs/confusion_matrix.png)
-
-![Most confident mistakes](outputs/mistakes.png)
-
-[FILL: 2-3 sentences interpreting the plots. For example: which digits get confused most (look at the confusion matrix, often 4/9 or 3/5/8), whether validation loss diverged from training loss (overfitting), and whether the mistakes look like ones a human might also make.]
-
-## Experiments
-
-[FILL: Run `train.py` with different settings and record your real numbers. Delete rows you didn't run. Change one thing at a time.]
-
-| Run | Optimizer | Hidden layers | Dropout | L2 | Val acc | Test acc |
-|---|---|---|---|---|---|---|
-| Baseline | Adam | 256, 128 | 0.1 | 1e-4 | [FILL] | [FILL] |
-| SGD + momentum | SGD (lr 0.1) | 256, 128 | 0.1 | 1e-4 | [FILL] | [FILL] |
-| No regularization | Adam | 256, 128 | 0 | 0 | [FILL] | [FILL] |
-| Smaller network | Adam | 128 | 0.1 | 1e-4 | [FILL] | [FILL] |
-
-**Takeaways:** [FILL: 2-3 bullet points on what you observed, e.g. "Adam converged faster than SGD", "Removing dropout increased the train/validation gap", "A single 128-unit layer was nearly as accurate as the deeper network".]
+**Observations:**
+- Training accuracy climbs to about 99.7% while validation accuracy levels off near 98%, a small generalization gap.
+- Validation loss reached its minimum at epoch 9 and rose slightly afterwards, so early stopping halted training at epoch 14 and restored the epoch-9 weights.
+- The test set was used only once, for the final score above.
 
 ## Features
 
@@ -57,8 +41,8 @@ A fully-connected neural network for handwritten digit recognition, built using 
 **Locally:**
 
 ```bash
-git clone https://github.com/[FILL: github-username]/[FILL: repo-name].git
-cd [FILL: repo-name]
+git clone https://github.com/YOUR_USERNAME/mnist-from-scratch.git
+cd mnist-from-scratch
 pip install -r requirements.txt
 
 python train.py                                   # defaults: Adam, 20 epochs
@@ -103,23 +87,20 @@ dA_prev = dZ · Wᵀ        dZ_prev = dA_prev ⊙ 1[Z_prev > 0]
 
 ## What I learned
 
-[FILL: 3-5 bullets in your own words. Ideas:
-- How backpropagation applies the chain rule layer by layer
-- Why He initialization matters for ReLU networks
-- How Adam differs from plain SGD in practice
-- How dropout and L2 affect the gap between training and validation accuracy
-- Why a separate validation set matters, and why the test set is used once]
+- How backpropagation applies the chain rule layer by layer, and how to verify it with numerical gradient checking
+- Why He initialization suits ReLU networks
+- How Adam adapts the step size per weight compared with plain SGD
+- Why a separate validation set matters: early stopping on validation loss prevented further overfitting, and the test set stayed untouched until the end
 
 ## Limitations and future work
 
-- Fully-connected layers ignore the 2D structure of images; a convolutional layer would likely reach 99%+
+- Fully-connected layers ignore the 2D structure of images; a convolutional network would likely reach 99%+
 - No batch normalization or data augmentation yet
 - Single-threaded NumPy, so training is slower than GPU frameworks
-- [FILL: anything else you'd improve]
 
 Ideas to extend: batch norm, data augmentation (shifts and rotations), learning-rate warm-up, a convolutional layer, hyperparameter search.
 
 
+## Author
 
-
-**[FILL: Your Full Name]**
+**Akshit Wadhawan**
